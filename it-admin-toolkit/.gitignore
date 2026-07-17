@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+*.log
+.env
+data/*.db
+data/*.sqlite
+.DS_Store
+
+# Caches / tooling
+.eslintcache
+*.tsbuildinfo
+coverage/
+.vite/

@@ -1,0 +1,19 @@
+# Normalise line endings — LF in the repo, auto on checkout.
+* text=auto eol=lf
+
+# Explicitly binary assets.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.db binary
+*.sqlite binary
+
+# Keep shell scripts LF regardless of platform.
+*.sh text eol=lf
+
+# Collapse noisy generated files in diffs.
+package-lock.json -diff linguist-generated=true
