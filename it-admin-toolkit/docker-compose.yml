@@ -1,0 +1,16 @@
+services:
+  toolkit:
+    build: .
+    container_name: it-admin-toolkit
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8088:3000"
+    volumes:
+      - ./data:/app/data
+    # จำเป็นสำหรับ ICMP ping / ARP จากใน container
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    # ใช้ host network ถ้าต้องการให้ ARP/scan เห็น LAN จริง (uncomment แล้วลบ ports)
+    # network_mode: host

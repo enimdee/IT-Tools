@@ -1,0 +1,50 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    @apply bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-200;
+  }
+  ::selection {
+    @apply bg-cyan-500/30;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.slate.700') transparent;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-lg border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900;
+  }
+  .input {
+    @apply h-9 w-full rounded-md border border-slate-300 bg-white px-3 font-mono text-sm
+      placeholder:text-slate-400 focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500
+      dark:border-slate-700 dark:bg-slate-900 dark:placeholder:text-slate-600;
+  }
+  .btn {
+    @apply inline-flex h-9 items-center justify-center gap-2 rounded-md px-3 text-sm font-medium
+      transition-colors focus:outline-none focus:ring-1 focus:ring-cyan-500 disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-cyan-600 text-white hover:bg-cyan-500;
+  }
+  .btn-ghost {
+    @apply btn text-slate-600 hover:bg-slate-200 hover:text-slate-900
+      dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100;
+  }
+  .kbd {
+    @apply rounded border border-slate-300 bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-600
+      dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400;
+  }
+}
